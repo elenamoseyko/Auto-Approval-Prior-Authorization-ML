@@ -1,0 +1,267 @@
+{
+  "dataset": "original",
+  "cohort_counts": {
+    "unverified path": 1083,
+    "manual": 480,
+    "existing rule": 361,
+    "pending": 76
+  },
+  "split": {
+    "training": {
+      "n": 296,
+      "pets": 135,
+      "approvals": 190,
+      "first": "2023-08-20",
+      "last": "2024-03-31"
+    },
+    "validation": {
+      "n": 85,
+      "pets": 64,
+      "approvals": 57,
+      "first": "2024-04-01",
+      "last": "2024-05-31"
+    },
+    "test": {
+      "n": 99,
+      "pets": 74,
+      "approvals": 59,
+      "first": "2024-06-01",
+      "last": "2024-08-19"
+    }
+  },
+  "last_claim_date": "2023-11-04",
+  "test_rows_from_seen_pets": 87,
+  "test_pets_seen_in_training": 64,
+  "model": "XGBoost",
+  "cutoff": 0.91,
+  "validation": {
+    "Logistic regression": {
+      "avg_precision": 0.8868381075503744,
+      "brier": 0.15202631594196336,
+      "candidate": {
+        "cutoff": 0.91,
+        "n": 85,
+        "positives": 57,
+        "auto": 21,
+        "manual": 64,
+        "tp": 20,
+        "fp": 1,
+        "fn": 37,
+        "tn": 27,
+        "automation": 0.24705882352941178,
+        "precision": 0.9523809523809523,
+        "recall": 0.3508771929824561,
+        "f1": 0.5128205128205128,
+        "precision_interval": [
+          0.7733063992587812,
+          0.9915440121901732
+        ]
+      }
+    },
+    "Random forest": {
+      "avg_precision": 0.9092578746835223,
+      "brier": 0.11556657987010481,
+      "candidate": {
+        "cutoff": 0.86,
+        "n": 85,
+        "positives": 57,
+        "auto": 25,
+        "manual": 60,
+        "tp": 24,
+        "fp": 1,
+        "fn": 33,
+        "tn": 27,
+        "automation": 0.29411764705882354,
+        "precision": 0.96,
+        "recall": 0.42105263157894735,
+        "f1": 0.5853658536585366,
+        "precision_interval": [
+          0.8045593626380687,
+          0.9929037664980125
+        ]
+      }
+    },
+    "XGBoost": {
+      "avg_precision": 0.9398849524212032,
+      "brier": 0.11197374761104584,
+      "candidate": {
+        "cutoff": 0.91,
+        "n": 85,
+        "positives": 57,
+        "auto": 30,
+        "manual": 55,
+        "tp": 29,
+        "fp": 1,
+        "fn": 28,
+        "tn": 27,
+        "automation": 0.35294117647058826,
+        "precision": 0.9666666666666667,
+        "recall": 0.5087719298245614,
+        "f1": 0.6666666666666666,
+        "precision_interval": [
+          0.8332960900859135,
+          0.9940914096183873
+        ]
+      }
+    }
+  },
+  "test": {
+    "cutoff": 0.91,
+    "n": 99,
+    "positives": 59,
+    "auto": 17,
+    "manual": 82,
+    "tp": 16,
+    "fp": 1,
+    "fn": 43,
+    "tn": 39,
+    "automation": 0.1717171717171717,
+    "precision": 0.9411764705882353,
+    "recall": 0.2711864406779661,
+    "f1": 0.42105263157894735,
+    "precision_interval": [
+      0.7301796936242537,
+      0.9895395990150021
+    ]
+  },
+  "fixed_rf_090": {
+    "cutoff": 0.9,
+    "n": 99,
+    "positives": 59,
+    "auto": 10,
+    "manual": 89,
+    "tp": 10,
+    "fp": 0,
+    "fn": 49,
+    "tn": 40,
+    "automation": 0.10101010101010101,
+    "precision": 1.0,
+    "recall": 0.1694915254237288,
+    "f1": 0.2898550724637681,
+    "precision_interval": [
+      0.7224672001371217,
+      1
+    ]
+  },
+  "projection_assumptions": {
+    "volume": 1000,
+    "minutes": 15,
+    "hourly": 48,
+    "errorCost": 150,
+    "monthlyCost": 900,
+    "audit": 10
+  },
+  "projection": {
+    "auto": 171.7171717171717,
+    "manual": 828.2828282828283,
+    "audits": 17.17171717171717,
+    "hours": 38.63636363636363,
+    "capacity_value": 1854.5454545454545,
+    "error_allowance": 1515.151515151515,
+    "net": -560.6060606060605
+  },
+  "by_service": {
+    "Check-up": {
+      "cutoff": 0.91,
+      "n": 19,
+      "positives": 19,
+      "auto": 15,
+      "manual": 4,
+      "tp": 15,
+      "fp": 0,
+      "fn": 4,
+      "tn": 0,
+      "automation": 0.7894736842105263,
+      "precision": 1.0,
+      "recall": 0.7894736842105263,
+      "f1": 0.8823529411764706,
+      "precision_interval": [
+        0.7961166989641603,
+        1
+      ]
+    },
+    "Dental Cleaning": {
+      "cutoff": 0.91,
+      "n": 19,
+      "positives": 10,
+      "auto": 0,
+      "manual": 19,
+      "tp": 0,
+      "fp": 0,
+      "fn": 10,
+      "tn": 9,
+      "automation": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "precision_interval": null
+    },
+    "Lab Test": {
+      "cutoff": 0.91,
+      "n": 5,
+      "positives": 4,
+      "auto": 2,
+      "manual": 3,
+      "tp": 1,
+      "fp": 1,
+      "fn": 3,
+      "tn": 0,
+      "automation": 0.4,
+      "precision": 0.5,
+      "recall": 0.25,
+      "f1": 0.3333333333333333,
+      "precision_interval": [
+        0.0945312057342346,
+        0.9054687942657654
+      ]
+    },
+    "Surgery": {
+      "cutoff": 0.91,
+      "n": 17,
+      "positives": 8,
+      "auto": 0,
+      "manual": 17,
+      "tp": 0,
+      "fp": 0,
+      "fn": 8,
+      "tn": 9,
+      "automation": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "precision_interval": null
+    },
+    "Vaccination": {
+      "cutoff": 0.91,
+      "n": 15,
+      "positives": 10,
+      "auto": 0,
+      "manual": 15,
+      "tp": 0,
+      "fp": 0,
+      "fn": 10,
+      "tn": 5,
+      "automation": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "precision_interval": null
+    },
+    "X-ray": {
+      "cutoff": 0.91,
+      "n": 24,
+      "positives": 8,
+      "auto": 0,
+      "manual": 24,
+      "tp": 0,
+      "fp": 0,
+      "fn": 8,
+      "tn": 16,
+      "automation": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "precision_interval": null
+    }
+  }
+}
