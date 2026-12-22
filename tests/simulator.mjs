@@ -1,7 +1,8 @@
 import test from "node:test"
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
-import { route, evaluate, project } from "../docs/model.js"
+import { route, evaluate, project, changed, delta, initialThreshold } from "../docs/model.js"
+import { comparisonCsv } from "../docs/comparison.js"
 
 const load = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"))
 const data = load("../docs/replay.json")
@@ -73,4 +74,60 @@ test("Zero volume, full audit and invalid input", () => {
   assert.throws(() => project(m, { ...data.assumptions, minutes: -1 }))
   assert.throws(() => evaluate([], 0.5))
   assert.throws(() => evaluate(data.cases, NaN))
+})
+
+test("Lab links accept whole percentages from 40 through 100 only", () => {
+  for (let i = 40; i <= 100; i++) assert.equal(initialThreshold(String(i)), i)
+  for (const value of [null, "", "39", "101", "89.5", "0.89", "100%", "089", "8e1"]) {
+    assert.equal(initialThreshold(value), 90)
+  }
+})
+
+test("The opening comparison inspects the same twelve requests in both directions", () => {
+  const selected = evaluate(data.cases, 0.90)
+  const differences = data.cases.filter(row => changed(row, 0.90, data.cutoff))
+  assert.equal(differences.length, 12)
+  assert.equal(differences.filter(row => !row[5]).length, 2)
+  assert.ok(differences.every(row => row[4] >= 0.89 && row[4] < 0.90))
+  assert.deepEqual(differences, data.cases.filter(row => changed(row, data.cutoff, 0.90)))
+  assert.deepEqual(delta(selected, m), { manual: 12, disagreements: -2, changed: 12 })
+  assert.deepEqual(delta(m, selected), { manual: -12, disagreements: 2, changed: 12 })
+  assert.deepEqual([selected.auto, selected.manual, selected.tp, selected.fp], [91, 466, 87, 4])
+  const scenario = project(selected, data.assumptions)
+  assert.equal(Math.round(scenario.net), -213)
+  assert.equal(Math.round(scenario.net - project(m, data.assumptions).net), 306)
+})
+
+test("The count of changed routes always agrees with the request explorer", () => {
+  const cutoffs = Array.from({ length: 61 }, (_, i) => (i + 40) / 100)
+  const metrics = cutoffs.map(c => evaluate(data.cases, c))
+  for (const [i, a] of cutoffs.entries()) {
+    for (const [j, b] of cutoffs.entries()) {
+      const d = delta(metrics[i], metrics[j])
+      const rows = data.cases.filter(row => changed(row, a, b))
+      assert.equal(d.changed, rows.length)
+      assert.equal(Math.abs(d.disagreements), rows.filter(row => !row[5]).length)
+    }
+  }
+})
+
+test("The CSV compares both scenarios with identical inputs and handles zero proposals", () => {
+  const costs = { ...data.assumptions, hourly: 32.5 }
+  const refScenario = project(m, costs)
+  for (const score of [90, 100]) {
+    const selected = evaluate(data.cases, score / 100)
+    const scenario = project(selected, costs)
+    const csv = comparisonCsv({
+      model: data.model, cutoff: data.cutoff, score, reference: 89, m: selected,
+      baseline: m, costs, scenario, refScenario,
+    })
+    const rows = csv.trim().split("\r\n").map(line => line.split(","))
+    assert.ok(rows.every(row => row.length === 4))
+    const values = (section, key) => rows.find(row => row[0] === section && row[1] === key).slice(2)
+    assert.deepEqual(values("replay", "explored_cutoff"), [String(score / 100), "0.89"])
+    assert.deepEqual(values("assumption", "hourly"), ["32.5", "32.5"])
+    assert.deepEqual(values("test", "precision"), [score === 100 ? "undefined" : String(87 / 91), String(97 / 103)])
+    assert.deepEqual(values("difference", "requests_changing_route"), [score === 100 ? "103" : "12", ""])
+    assert.equal(Number(values("difference", "net_monthly_value_USD")[0]), scenario.net - refScenario.net)
+  }
 })

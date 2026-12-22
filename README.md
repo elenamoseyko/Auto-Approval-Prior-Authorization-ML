@@ -1,6 +1,6 @@
 # Veterinary prior authorization with machine learning
 
-[**Open the AI Decision Simulator**](https://elenamoseyko.github.io/Auto-Approval-Prior-Authorization-ML/) · [Analysis notebook](healthy_pets_prior_auth_model.ipynb) · [Excel data and definitions](data/README.md) · [Model governance](MODEL_GOVERNANCE.md)
+[**Open the Prior Authorization Decision Simulator**](https://elenamoseyko.github.io/Auto-Approval-Prior-Authorization-ML/) · [Applied AI Lab](https://elenamoseyko.github.io/#prior-authorization) · [Analysis notebook](healthy_pets_prior_auth_model.ipynb) · [Excel data and definitions](data/README.md) · [Model governance](MODEL_GOVERNANCE.md)
 
 **Which veterinary requests could bypass manual review, and would the time saved justify the risk?** This case study explores a second step after existing approval rules. The model can propose approval or send a request to a person. It cannot deny a request.
 
@@ -8,9 +8,14 @@
 
 ## Explore the decision
 
-[![Interactive veterinary authorization simulator with a threshold control, quality metrics and monthly costs](docs/preview.jpg)](https://elenamoseyko.github.io/Auto-Approval-Prior-Authorization-ML/)
+The [simulator](https://elenamoseyko.github.io/Auto-Approval-Prior-Authorization-ML/) uses **557 fictional veterinary requests** scored by a separately trained random forest. It opens with a comparison between the 89% cutoff chosen on validation data and an exploratory 90% cutoff on the same test sample.
 
-The [simulator](https://elenamoseyko.github.io/Auto-Approval-Prior-Authorization-ML/) uses **557 fictional requests** and an independently trained random forest. Raise the threshold from 89% to 90% to move 12 additional cases to human review and reduce disagreements from six to four. Inspect individual cases, change the cost assumptions and download the scenario as CSV. The slider explores trade-offs on an already scored sample. It cannot change the saved policy.
+| Threshold | Proposed approvals | Human review | False approvals | Precision | Estimated monthly net value |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [89% · validation choice](https://elenamoseyko.github.io/Auto-Approval-Prior-Authorization-ML/?threshold=89) | 103 | 454 | 6 | 94.2% | −$519 |
+| [90% · exploratory](https://elenamoseyko.github.io/Auto-Approval-Prior-Authorization-ML/?threshold=90) | 91 | 466 | 4 | 95.6% | −$213 |
+
+Choose **Inspect 12 changed requests** to see the ten matching approvals and two disagreements that move to review. Under the default assumptions, the higher threshold improves monthly net value by about $306. Both scenarios still cost more than manual review. Adjust the assumptions and download the comparison as a CSV. Exploring the test sample leaves the saved policy unchanged.
 
 ## What the original Excel files support
 

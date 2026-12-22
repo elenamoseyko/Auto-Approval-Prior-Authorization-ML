@@ -51,3 +51,17 @@ export function project(m, a) {
   const breakEven = disagreements ? (capacity_value - a.monthlyCost) / disagreements : null
   return { auto, manual, audits, hours, capacity_value, disagreements, error_allowance, net, breakEven }
 }
+
+// Both scenarios score the same requests. The only routing change is the cutoff.
+export function changed(row, selected, reference) {
+  return route(row, selected) !== route(row, reference)
+}
+
+export function delta(selected, reference) {
+  const manual = selected.manual - reference.manual
+  return { manual, disagreements: selected.fp - reference.fp, changed: Math.abs(manual) }
+}
+
+export function initialThreshold(value, fallback = 90) {
+  return /^(?:[4-9][0-9]|100)$/.test(value ?? "") ? Number(value) : fallback
+}
