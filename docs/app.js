@@ -1,4 +1,5 @@
 import { evaluate, project, route, changed, delta, initialThreshold } from "./model.js?v=2"
+import { connectReview } from "./review.js"
 import { comparisonCsv } from "./comparison.js"
 
 const $ = id => document.getElementById(id)
@@ -116,6 +117,8 @@ function run(data) {
     put("inspectChanges", d.changed ? "Inspect " + d.changed + " changed " + (d.changed === 1 ? "request" : "requests") : "No changes")
   }
 
+  const review = connectReview(cases, () => ({cutoff:score/100, costs:scenario ? costs : null}), name => inspect("error",name))
+
   function impact() {
     const keys = Object.keys(assumptions)
     const bad = keys.find(key => !$(key).validity.valid)
@@ -125,6 +128,7 @@ function run(data) {
       scenario = refScenario = null
       for (const k of ["net", "capacity", "exposure", "run", "hours", "netSummary", "capacitySummary", "refNet"]) put(k, "—")
       put("breakEven", $(bad).labels[0].textContent.trim() + " — " + $(bad).validationMessage)
+      review.refresh()
       explain()
       return
     }
@@ -149,6 +153,7 @@ function run(data) {
     else
       msg = "Break-even cost per false approval is " + dollars(Number(p.breakEven.toPrecision(14)), 2) + "."
     put("breakEven", format(p.manual) + " manual reviews and " + format(p.audits) + " audits per month. " + msg)
+    review.refresh()
     explain()
   }
 
@@ -230,15 +235,16 @@ function run(data) {
   }
   function reset(value = 90) {
     resetCosts()
+    review.reset()
     filter = "review"
     $("service").value = "all"
     $("reference").value = value === base ? 90 : base
     update(value)
   }
-  function inspect(nextFilter) {
+  function inspect(nextFilter, service = "all") {
     filter = nextFilter
     page = 0
-    $("service").value = "all"
+    $("service").value = service
     show()
     $("filters").querySelector("[aria-pressed=true]").focus({ preventScroll: true })
     $("queue").scrollIntoView()
@@ -283,6 +289,7 @@ function run(data) {
   $("loading").hidden = true
   $("ready").hidden = false
   reset(initialThreshold(new URLSearchParams(location.search).get("threshold")))
+  if (location.hash === "#monitoring") $("monitoring").scrollIntoView()
   new ResizeObserver(chart).observe($("chart"))
 }
 

@@ -290,3 +290,23 @@ footer a:focus-visible { outline-color: var(--gold); }
   .result { padding: 1rem; }
   .stat { grid-template-columns: 1fr 1fr .85fr; }
 }
+.jump{display:inline-block;font-weight:600;margin-top:.85rem;font-size:.94rem}
+.monitor{margin-top:1.25rem;scroll-margin-block:1rem}
+.monitor .spread{flex-wrap:wrap;gap:.65rem}
+.monitor .note,.monitor h3{margin-block:1rem}
+.monitor .controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.95rem}
+.controls label{display:grid;gap:.4rem;color:var(--sub);font-size:.9rem}
+.controls select{min-width:0;width:100%;color:var(--ink)}
+.decision{margin-top:1.3rem;background:var(--paper);border-left:3px solid var(--gold);padding:1.1rem 1.3rem}
+.decision h3{margin:0}
+#gate{margin-left:.4rem}
+#policyCaption,.monitor .note,.monitor a,.decision li{font-size:.9rem}
+#gateAction{margin-top:.7rem;color:var(--ink)}
+#why{margin:.4rem 0 0;padding-left:1.1rem}
+#why:empty{display:none}
+.monitor details{margin-top:1.3rem}
+.monitor td:first-child{font-weight:600}
+.monitor .link:disabled{opacity:1;text-decoration:none}
+@media(max-width:1100px){.monitor .controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:980px){.monitor td{flex-wrap:wrap;text-align:right}.monitor td::before{font-weight:400;text-align:left}}
+@media(max-width:530px){.monitor .controls{grid-template-columns:1fr}.monitor .status{white-space:normal}.monitor td{font-size:.84rem}}

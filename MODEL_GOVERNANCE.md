@@ -48,6 +48,16 @@ Use the eligible queue as the denominator. If *V* is eligible monthly volume, *a
 
 The [original scenario](reports/original.json) values 38.6 hours at $1,855 per month, subtracts $1,515 for projected disagreements and $900 in fixed costs, leaving approximately −$561. Figures are rounded separately. An audit takes a full slot, with no assumed reduction in losses. Validate actual cost of rework, payment exposure, capacity utilization and one-time implementation expenses before funding a rollout. Shadow evaluation itself saves no review hours.
 
+## Monitoring in the synthetic replay
+
+The [interactive screen](https://elenamoseyko.github.io/Auto-Approval-Prior-Authorization-ML/?threshold=89#monitoring) illustrates a release review for the separate synthetic random forest. The original XGBoost study remains restricted to shadow evaluation. No scenario grants production authority.
+
+- The monitor compares each later month with June using the selected cutoff. Data drift is total variation, half the sum of absolute share differences, computed separately over service labels and five equal score bins. The final bin includes 1. Performance drift is the difference in precision, in percentage points. Missing precision stays blank.
+- Illustrative alert thresholds are 15% total variation in either distribution and a drop of 10 percentage points in precision. Require complete months and at least the selected number of proposals in both. Provisional alerts prompt investigation. August 1–19 is partial. Small samples, repeated pets and selection effects can distort estimates. These are screening rules, with no claim of statistical significance.
+- At the validation choice, June matched 48 of 49 proposals. July matched 41 of 43. Partial August matched 8 of 11 and service mix shifted by 17.0%. Check missing records and label maturity before attributing the change to model degradation.
+- **No-Go** blocks a policy for incidents, no proposals, an active service below target, nonpositive or unknown projected value or a supported drift alert. Other services stay manual when they have no proposals. Single-service economics use that service's fraction of eligible volume and the entire fixed cost.
+- **Pilot** limits work to shadow comparisons when evidence is insufficient. **Go** allows a readiness discussion only after every active service has enough proposals and a 95% Wilson lower bound at target, at least one supported monthly comparison exists and no alerts remain. Require fresh prospective evidence, independent review and approval under the controls below. Never tune production thresholds against this replay.
+
 ## Proposed pilot controls and ownership
 
 | Owner | Review and cadence | Escalation |

@@ -17,6 +17,20 @@ The [simulator](https://elenamoseyko.github.io/Auto-Approval-Prior-Authorization
 
 Choose **Inspect 12 changed requests** to see the ten matching approvals and two disagreements that move to review. Under the default assumptions, the higher threshold improves monthly net value by about $306. Both scenarios still cost more than manual review. Adjust the assumptions and download the comparison as a CSV. Exploring the test sample leaves the saved policy unchanged.
 
+## Would you release this policy?
+
+[Open monitoring at the 89% cutoff](https://elenamoseyko.github.io/Auto-Approval-Prior-Authorization-ML/?threshold=89#monitoring). Overall precision of 94.2% hides differences in the synthetic replay.
+
+| Service | Recorded matches / proposals | Precision |
+| --- | ---: | ---: |
+| Wellness visit | 59 / 59 | 100% |
+| Immunization | 31 / 34 | 91.2% |
+| Lab panel | 7 / 10 | 70.0% |
+
+Three other services had no proposals. Lab precision has a descriptive 95% interval of 39.7%–89.2%. Inspect the three disagreements, then select Wellness visit. Even 59 matches out of 59 leave the lower bound below 95%. The example moves from **No-Go** to **Pilot**. Simulate a stale feed to see the stop rule.
+
+Follow **Data and performance drift** from June through August 19. The last month is partial. Monitoring compares service shares, score distributions and observed agreement against June at the same cutoff. The scenario controls leave the saved model unchanged. Download the monitoring CSV to audit the outcome. See [review rules and rollback](MODEL_GOVERNANCE.md#monitoring-in-the-synthetic-replay).
+
 ## What the original Excel files support
 
 [PriorAuth.xlsx](data/original/PriorAuth.xlsx) contains 2,000 requests. [Claims.xlsx](data/original/Claims.xlsx) supplies 788 claims for historical features. The benchmark includes 480 requests with a documented reviewer, a final decision and no prior automatic approval. The excluded groups are 361 existing rule approvals, 76 pending cases and 1,083 final decisions with an unverified review path.
@@ -65,7 +79,7 @@ Use Python 3.12 and Node.js 20 or newer. From the repository root, in a fresh Py
 python -m pip install -r requirements.txt
 python -m src.evaluate
 python -m unittest discover -s tests -v
-node --test tests/simulator.mjs
+node --test tests/*.mjs
 python -m http.server 8000 --directory docs --bind 127.0.0.1
 ```
 

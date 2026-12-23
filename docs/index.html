@@ -8,8 +8,8 @@
   <meta name="theme-color" content="#f8f4f0">
   <link rel="canonical" href="https://elenamoseyko.github.io/Auto-Approval-Prior-Authorization-ML/">
   <link rel="icon" type="image/svg+xml" href="./em.svg">
-  <link rel="stylesheet" href="./style.css?v=2">
-  <script type="module" src="./app.js?v=2"></script>
+  <link rel="stylesheet" href="./style.css?v=3">
+  <script type="module" src="./app.js?v=3"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to simulator</a>
@@ -31,6 +31,7 @@
       </div>
       <h1>Prior Authorization <em>Decision Simulator</em></h1>
       <p>How much review time could you save, and where would the model disagree with a reviewer?</p>
+      <a class="jump" href="#monitoring">Inspect model monitoring and deployment readiness ↓</a>
     </div>
     <p id="loading" role="status">Loading the synthetic requests…</p>
     <noscript>This interactive demo needs JavaScript to calculate the results.</noscript>
@@ -146,6 +147,34 @@
         <p class="note">Both scenarios use the same inputs. Net value equals the value of review time freed after audits, less disagreement and operating costs. Each audit takes a full review. Freed capacity may not translate to cash savings.</p>
       </section>
 
+      <section class="panel monitor" id="monitoring" aria-labelledby="monitor-title">
+        <div class="spread"><h2 id="monitor-title">Model monitoring</h2><button id="saveMonitor">Download monitoring CSV</button></div>
+        <p class="note">Test a release decision on the selected threshold. Review controls below apply only to this historical simulation.</p>
+        <div class="controls">
+          <label>Service scope<select id="scope"><option value="all">All services</option></select></label>
+          <label>Precision target<select id="target"><option value="90">90%</option><option value="95" selected>95%</option><option value="98">98%</option></select></label>
+          <label>Minimum proposals<select id="minimum"><option>10</option><option selected>30</option><option>50</option><option>100</option></select></label>
+          <label>Simulate an incident<select id="incident"><option value="none">No incident</option><option value="feed">Stale claims feed</option><option value="incident">Serious discrepancy</option></select></label>
+        </div>
+        <div class="decision" role="status">
+          <div class="spread"><h3>Deployment readiness <span id="gate"></span></h3><strong id="policyCaption"></strong></div>
+          <p id="gateAction"></p>
+          <ul id="why"></ul>
+        </div>
+        <p class="note">Only services with proposals enter the release check. The remaining services stay manual. A single service uses its share of eligible volume and the full fixed cost. Go means ready for review. The demo cannot change real decisions.</p>
+        <div class="spread"><h3>Where would the model disagree?</h3><a href="#threshold">Change cutoff ↑</a></div>
+        <table id="byService" aria-label="Precision and evidence by service"></table>
+        <p class="note">Compare sample size with the minimum even when observed precision is high. The 95% Wilson intervals treat requests as independent and may understate uncertainty for repeat pets.</p>
+        <h3>Data and performance drift</h3>
+        <table id="byMonth" aria-label="Monthly drift from June"></table>
+        <p class="note">Change measures precision in percentage points from June. Mix columns show total variation from June across services and five equal-width score bands. Zero means the same distribution. August ends on the 19th. A dash means no estimate.</p>
+        <details>
+          <summary>When to stop and how to resume</summary>
+          <p>Illustrative rules trigger No-Go for a feed or safety incident, no proposals, any active service below the precision target, or nonpositive or unknown net value. A shift of 15% in either mix or a precision drop of 10 points also pauses the policy if both months are complete and meet the minimum. Provisional signals require investigation.</p>
+          <p>Pilot means shadow scoring only. Go requires each proposed service to reach the minimum and its lower confidence bound to meet the target, plus a supported monthly comparison and no outstanding alerts. Thresholds are examples for discussion. A shadow pilot releases no review capacity.</p>
+          <p>On an incident, disable routing, return open requests to reviewers, preserve the audit log and alert the veterinary lead. Reconcile failed feeds, independently adjudicate discrepancies and retest on a fresh time window before signed approval to resume.</p>
+        </details>
+      </section>
       <section class="panel cases" id="queue" aria-labelledby="queue-title">
         <div class="spread">
           <h2 id="queue-title">Request explorer</h2>
